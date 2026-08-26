@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --edge: rgba(255, 255, 255, 0.2);
+  --live: #00e08a;
+  --warn: #ffb020;
+  --crit: #ff3b30;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000;
+  color: #fff;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.liquid-glass {
+  background: rgba(0, 0, 0, 0.4);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.1) 80%, rgba(255,255,255,0.3) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+.leaflet-container { background: #05070a; font-family: 'Inter', sans-serif; }
+.leaflet-bar, .leaflet-control-attribution {
+  background: rgba(0,0,0,.62) !important;
+  color: #9aa3ad !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(6px);
+}
+.leaflet-control-attribution a { color: #cbd3db !important; }
+.leaflet-bar a { color: #e8edf2 !important; }
+
+.corridor-flow {
+  stroke-dasharray: 14 12;
+  animation: dashrun 1s linear infinite;
+}
+@keyframes dashrun { to { stroke-dashoffset: -26; } }
+
+.node-live {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 0 rgba(0, 224, 138, .7);
+  animation: nodepulse 2.1s infinite;
+}
+@keyframes nodepulse {
+  70% { box-shadow: 0 0 0 16px rgba(0, 224, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 224, 138, 0); }
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #23282e; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #333a42; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

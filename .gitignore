@@ -1,0 +1,39 @@
+node_modules
+dist
+dist-ssr
+.vite
+*.local
+
+# environment, every variant. nothing here is ever committed
+.env
+.env.*
+!.env.example
+*.env
+
+# credentials and key material of any kind
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+credentials.json
+service-account*.json
+secrets.*
+*.secret
+
+# platform and editor noise
+.vercel
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.log
+npm-debug.log*
+coverage
+.nyc_output
